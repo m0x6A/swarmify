@@ -1,5 +1,6 @@
 export interface AppConfig {
   port: number;
+  nodeEnv: string;
   cosmosDb: {
     endpoint?: string;
     key?: string;
@@ -25,6 +26,7 @@ export interface AppConfig {
 export function loadConfig(overrides?: Partial<AppConfig>): AppConfig {
   return {
     port: Number(process.env['PORT'] ?? 3000),
+    nodeEnv: process.env['NODE_ENV'] ?? 'development',
     cosmosDb: {
       endpoint: process.env['COSMOS_ENDPOINT'],
       key: process.env['COSMOS_KEY'],

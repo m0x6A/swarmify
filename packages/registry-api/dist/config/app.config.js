@@ -1,6 +1,7 @@
 export function loadConfig(overrides) {
     return {
         port: Number(process.env['PORT'] ?? 3000),
+        nodeEnv: process.env['NODE_ENV'] ?? 'development',
         cosmosDb: {
             endpoint: process.env['COSMOS_ENDPOINT'],
             key: process.env['COSMOS_KEY'],

@@ -1,5 +1,6 @@
 export interface AppConfig {
     port: number;
+    nodeEnv: string;
     cosmosDb: {
         endpoint?: string;
         key?: string;

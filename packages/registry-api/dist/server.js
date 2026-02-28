@@ -44,7 +44,16 @@ export function createApp(deps) {
 // Start server if run directly
 const isDirectRun = process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/'));
 if (isDirectRun) {
-    const { app, config } = createApp();
+    const instance = createApp();
+    const { app, config, registryService } = instance;
+    // Seed example SDLC agents in development mode
+    if (config.nodeEnv !== 'production') {
+        const { seedExampleAgents } = await import('./seed/index.js');
+        const seeded = await seedExampleAgents(registryService);
+        if (seeded.length > 0) {
+            console.log(`Seeded ${seeded.length} example SDLC agents`);
+        }
+    }
     app.listen(config.port, () => {
         console.log(`AgentHub Registry API listening on port ${config.port}`);
     });
