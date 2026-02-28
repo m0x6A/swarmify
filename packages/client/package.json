@@ -1,0 +1,26 @@
+{
+  "name": "@agenthub/client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/agenthub-client.js",
+  "types": "./dist/agenthub-client.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/agenthub-client.js",
+      "types": "./dist/agenthub-client.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@agenthub/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

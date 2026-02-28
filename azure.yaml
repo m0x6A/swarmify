@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: agenthub
+metadata:
+  template: agenthub-registry
+
+services:
+  registry-api:
+    project: ./packages/registry-api
+    language: ts
+    host: containerapp
+
+  event-processor:
+    project: ./packages/event-processor
+    language: ts
+    host: function
