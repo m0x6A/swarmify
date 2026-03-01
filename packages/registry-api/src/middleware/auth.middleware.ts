@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import { RegistryError, UnauthorizedError } from '@agenthub/core';
+import { RegistryError, UnauthorizedError } from '@swarmify/core';
 
 export interface AuthConfig {
   enabled: boolean;
@@ -23,7 +23,7 @@ export function createAuthMiddleware(config: AuthConfig) {
       // Auth disabled — assign a default test user
       (req as Request & { user: AuthUser }).user = {
         sub: 'test-user',
-        roles: ['AgentHub.Admin'],
+        roles: ['Swarmify.Admin'],
       };
       return next();
     }
@@ -42,7 +42,7 @@ export function createAuthMiddleware(config: AuthConfig) {
     // For now, accept any non-empty token and use the token as user ID.
     (req as Request & { user: AuthUser }).user = {
       sub: token,
-      roles: ['AgentHub.Contributor'],
+      roles: ['Swarmify.Contributor'],
     };
 
     next();

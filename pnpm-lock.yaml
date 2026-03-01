@@ -23,7 +23,7 @@ importers:
 
   packages/client:
     dependencies:
-      '@agenthub/core':
+      '@swarmify/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -55,7 +55,7 @@ importers:
 
   packages/event-processor:
     dependencies:
-      '@agenthub/core':
+      '@swarmify/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -68,7 +68,7 @@ importers:
 
   packages/registry-api:
     dependencies:
-      '@agenthub/core':
+      '@swarmify/core':
         specifier: workspace:*
         version: link:../core
       cors:

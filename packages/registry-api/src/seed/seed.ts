@@ -1,5 +1,5 @@
 import type { AgentRegistryService } from '../services/agent-registry.service.js';
-import type { RegistryEntry } from '@agenthub/core';
+import type { RegistryEntry } from '@swarmify/core';
 import { exampleAgents } from './example-agents.js';
 
 const SEED_CALLER = 'system:seed';

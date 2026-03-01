@@ -1,4 +1,4 @@
-import type { RegistryEntry, RegistryEvent, RegistryEventType } from '@agenthub/core';
+import type { RegistryEntry, RegistryEvent, RegistryEventType } from '@swarmify/core';
 
 /**
  * Interface for publishing events to an event delivery system.
@@ -49,9 +49,9 @@ export function createEventFromChange(
   changeType: 'created' | 'updated' | 'deleted',
 ): RegistryEvent {
   const typeMap: Record<string, RegistryEventType> = {
-    created: 'AgentHub.Agent.Registered',
-    updated: 'AgentHub.Agent.Updated',
-    deleted: 'AgentHub.Agent.Unregistered',
+    created: 'Swarmify.Agent.Registered',
+    updated: 'Swarmify.Agent.Updated',
+    deleted: 'Swarmify.Agent.Unregistered',
   };
 
   return {

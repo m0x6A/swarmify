@@ -1,5 +1,5 @@
 import { Router, type Request, type Response, type NextFunction } from 'express';
-import { searchQuerySchema } from '@agenthub/core';
+import { searchQuerySchema } from '@swarmify/core';
 import type { AgentSearchService } from '../services/agent-search.service.js';
 import { validateBody } from '../middleware/validation.middleware.js';
 

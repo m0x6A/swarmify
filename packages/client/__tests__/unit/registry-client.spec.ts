@@ -124,7 +124,7 @@ describe('RegistryClient', () => {
       fetch: mockFetch,
     });
 
-    await expect(client.getAgent('missing')).rejects.toThrow('AgentHub API error (404)');
+    await expect(client.getAgent('missing')).rejects.toThrow('Swarmify API error (404)');
   });
 
   it('should use token factory for credentials', async () => {

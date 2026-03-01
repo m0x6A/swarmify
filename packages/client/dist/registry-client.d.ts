@@ -1,10 +1,10 @@
-import type { AgentCard, RegistryEntry, SearchQuery, SearchResult, AgentSkill } from '@agenthub/core';
-import type { AgentHubClientOptions, RegisterAgentRequest, HeartbeatResponse } from './types.js';
+import type { AgentCard, RegistryEntry, SearchQuery, SearchResult, AgentSkill } from '@swarmify/core';
+import type { SwarmifyClientOptions, RegisterAgentRequest, HeartbeatResponse } from './types.js';
 export declare class RegistryClient {
     private readonly baseUrl;
     private readonly credential?;
     private readonly fetchFn;
-    constructor(options: AgentHubClientOptions);
+    constructor(options: SwarmifyClientOptions);
     /** Register a new agent */
     registerAgent(request: RegisterAgentRequest): Promise<RegistryEntry>;
     /** Get an agent by ID */

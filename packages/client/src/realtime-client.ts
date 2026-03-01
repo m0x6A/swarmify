@@ -1,8 +1,8 @@
-import type { RegistryEvent } from '@agenthub/core';
-import type { AgentHubClientOptions, NegotiateResponse, AgentHubEventListener } from './types.js';
+import type { RegistryEvent } from '@swarmify/core';
+import type { SwarmifyClientOptions, NegotiateResponse, SwarmifyEventListener } from './types.js';
 
 /**
- * Real-time event client for AgentHub notifications.
+ * Real-time event client for Swarmify notifications.
  * In production, connects to Azure SignalR Service.
  * In this local implementation, provides polling-based or mock connectivity.
  */
@@ -12,10 +12,10 @@ export class RealtimeClient {
   private readonly baseUrl: string;
   private readonly credential?: string | (() => Promise<string>);
   private readonly fetchFn: FetchFn;
-  private readonly listeners = new Map<string, Set<AgentHubEventListener>>();
+  private readonly listeners = new Map<string, Set<SwarmifyEventListener>>();
   private connected = false;
 
-  constructor(options: AgentHubClientOptions) {
+  constructor(options: SwarmifyClientOptions) {
     this.baseUrl = options.registryUrl.replace(/\/$/, '');
     this.credential = options.credential;
     this.fetchFn = options.fetch ?? fetch;
@@ -58,7 +58,7 @@ export class RealtimeClient {
   }
 
   /** Subscribe to a specific event type */
-  on(eventName: string, listener: AgentHubEventListener): () => void {
+  on(eventName: string, listener: SwarmifyEventListener): () => void {
     if (!this.listeners.has(eventName)) {
       this.listeners.set(eventName, new Set());
     }

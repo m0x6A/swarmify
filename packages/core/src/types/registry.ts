@@ -23,10 +23,10 @@ export interface RegistryEntry {
 }
 
 export type RegistryEventType =
-  | 'AgentHub.Agent.Registered'
-  | 'AgentHub.Agent.Unregistered'
-  | 'AgentHub.Agent.Updated'
-  | 'AgentHub.Agent.Stale';
+  | 'Swarmify.Agent.Registered'
+  | 'Swarmify.Agent.Unregistered'
+  | 'Swarmify.Agent.Updated'
+  | 'Swarmify.Agent.Stale';
 
 export interface RegistryEvent {
   id: string;

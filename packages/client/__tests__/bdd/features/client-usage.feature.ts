@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { AgentHubClient } from '../../../src/agenthub-client.js';
-import type { RegistryEvent } from '@agenthub/core';
+import { SwarmifyClient } from '../../../src/swarmify-client.js';
+import type { RegistryEvent } from '@swarmify/core';
 
 function createMockFetch(responses: Array<{ status: number; body: unknown }>) {
   let callIndex = 0;
@@ -20,18 +20,18 @@ function createMockFetch(responses: Array<{ status: number; body: unknown }>) {
  * BDD Feature: Client Usage
  *
  * As a developer building an agent orchestrator,
- * I want to use the AgentHub client SDK,
+ * I want to use the Swarmify client SDK,
  * So that I can interact with the registry and receive real-time events.
  */
 describe('Feature: Client Usage', () => {
   describe('Scenario: Register and discover agents via SDK', () => {
-    it('Given the AgentHub client, When I register an agent and search for it, Then it appears in results', async () => {
+    it('Given the Swarmify client, When I register an agent and search for it, Then it appears in results', async () => {
       const mockFetch = createMockFetch([
         { status: 201, body: { id: 'agent-1', agentCard: { name: 'SDK Agent' } } },
         { status: 200, body: { agents: [{ id: 'agent-1', agentCard: { name: 'SDK Agent' } }], pagination: {} } },
       ]);
 
-      const hub = new AgentHubClient({
+      const hub = new SwarmifyClient({
         registryUrl: 'https://hub.example.com/api/v1',
         fetch: mockFetch,
       });
@@ -52,7 +52,7 @@ describe('Feature: Client Usage', () => {
         { status: 200, body: { url: 'wss://signalr.example.com', accessToken: 'token' } },
       ]);
 
-      const hub = new AgentHubClient({
+      const hub = new SwarmifyClient({
         registryUrl: 'https://hub.example.com/api/v1',
         fetch: mockFetch,
       });
@@ -82,7 +82,7 @@ describe('Feature: Client Usage', () => {
         { status: 200, body: { url: 'wss://signalr.example.com', accessToken: 'token' } },
       ]);
 
-      const hub = new AgentHubClient({
+      const hub = new SwarmifyClient({
         registryUrl: 'https://hub.example.com/api/v1',
         fetch: mockFetch,
       });

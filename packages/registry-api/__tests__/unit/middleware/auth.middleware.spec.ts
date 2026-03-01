@@ -20,7 +20,7 @@ describe('Auth Middleware', () => {
 
       expect(res.status).toBe(200);
       expect(res.body.user.sub).toBe('test-user');
-      expect(res.body.user.roles).toContain('AgentHub.Admin');
+      expect(res.body.user.roles).toContain('Swarmify.Admin');
     });
   });
 

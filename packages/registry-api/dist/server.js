@@ -55,7 +55,7 @@ if (isDirectRun) {
         }
     }
     app.listen(config.port, () => {
-        console.log(`AgentHub Registry API listening on port ${config.port}`);
+        console.log(`Swarmify Registry API listening on port ${config.port}`);
     });
 }
 //# sourceMappingURL=server.js.map

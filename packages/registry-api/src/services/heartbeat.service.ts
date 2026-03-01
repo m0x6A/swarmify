@@ -25,7 +25,7 @@ export class HeartbeatService {
       await this.repository.update(updated);
 
       const event = NotificationService.createEvent(
-        'AgentHub.Agent.Stale',
+        'Swarmify.Agent.Stale',
         agent.id,
         agent.agentCard,
         agent.registryMetadata.version,
@@ -53,7 +53,7 @@ export class HeartbeatService {
       await this.repository.update(updated);
 
       const event = NotificationService.createEvent(
-        'AgentHub.Agent.Unregistered',
+        'Swarmify.Agent.Unregistered',
         agent.id,
         agent.agentCard,
         agent.registryMetadata.version,

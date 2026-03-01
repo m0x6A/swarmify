@@ -4,11 +4,11 @@ import type {
   SearchQuery,
   SearchResult,
   AgentSkill,
-} from '@agenthub/core';
-import type { AgentHubClientOptions, RegisterAgentRequest, HeartbeatResponse } from './types.js';
+} from '@swarmify/core';
+import type { SwarmifyClientOptions, RegisterAgentRequest, HeartbeatResponse } from './types.js';
 
 /**
- * REST client for the AgentHub Registry API.
+ * REST client for the Swarmify Registry API.
  * Handles CRUD operations for agent registration, search, and heartbeat.
  */
 type FetchFn = (input: string | URL, init?: RequestInit) => Promise<Response>;
@@ -18,7 +18,7 @@ export class RegistryClient {
   private readonly credential?: string | (() => Promise<string>);
   private readonly fetchFn: FetchFn;
 
-  constructor(options: AgentHubClientOptions) {
+  constructor(options: SwarmifyClientOptions) {
     this.baseUrl = options.registryUrl.replace(/\/$/, '');
     this.credential = options.credential;
     this.fetchFn = options.fetch ?? fetch;
@@ -91,7 +91,7 @@ export class RegistryClient {
       } catch {
         message = errorBody;
       }
-      throw new Error(`AgentHub API error (${response.status}): ${message}`);
+      throw new Error(`Swarmify API error (${response.status}): ${message}`);
     }
 
     if (response.status === 204) {

@@ -1,4 +1,4 @@
-import type { AgentCard, RegistryEntry, AgentStatus } from '@agenthub/core';
+import type { AgentCard, RegistryEntry, AgentStatus } from '@swarmify/core';
 import type { AgentRepositoryInterface } from '../repositories/agent.repository.interface.js';
 import { type NotificationServiceInterface } from './notification.service.js';
 export declare class AgentRegistryService {

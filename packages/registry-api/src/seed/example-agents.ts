@@ -1,4 +1,4 @@
-import type { AgentCard } from '@agenthub/core';
+import type { AgentCard } from '@swarmify/core';
 
 /**
  * Example SDLC agent cards for development and demonstration.

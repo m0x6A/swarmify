@@ -1,14 +1,14 @@
 {
-  "name": "@agenthub/client",
+  "name": "@swarmify/client",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "main": "./dist/agenthub-client.js",
-  "types": "./dist/agenthub-client.d.ts",
+  "main": "./dist/swarmify-client.js",
+  "types": "./dist/swarmify-client.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/agenthub-client.js",
-      "types": "./dist/agenthub-client.d.ts"
+      "import": "./dist/swarmify-client.js",
+      "types": "./dist/swarmify-client.d.ts"
     }
   },
   "scripts": {
@@ -17,7 +17,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@agenthub/core": "workspace:*"
+    "@swarmify/core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

@@ -1,5 +1,5 @@
 import type { AgentRegistryService } from '../services/agent-registry.service.js';
-import type { RegistryEntry } from '@agenthub/core';
+import type { RegistryEntry } from '@swarmify/core';
 /**
  * Seeds the registry with example SDLC agents.
  * Skips agents that are already registered (duplicate name+provider).

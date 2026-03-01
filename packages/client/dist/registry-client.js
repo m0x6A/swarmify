@@ -65,7 +65,7 @@ export class RegistryClient {
             catch {
                 message = errorBody;
             }
-            throw new Error(`AgentHub API error (${response.status}): ${message}`);
+            throw new Error(`Swarmify API error (${response.status}): ${message}`);
         }
         if (response.status === 204) {
             return undefined;

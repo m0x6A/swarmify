@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { RealtimeClient } from '../../src/realtime-client.js';
-import type { RegistryEvent } from '@agenthub/core';
+import type { RegistryEvent } from '@swarmify/core';
 
 function createMockFetch(status: number, body: unknown = {}) {
   return vi.fn().mockResolvedValue({

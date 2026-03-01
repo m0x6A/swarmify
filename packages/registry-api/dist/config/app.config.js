@@ -5,7 +5,7 @@ export function loadConfig(overrides) {
         cosmosDb: {
             endpoint: process.env['COSMOS_ENDPOINT'],
             key: process.env['COSMOS_KEY'],
-            databaseName: process.env['COSMOS_DATABASE'] ?? 'agenthub',
+            databaseName: process.env['COSMOS_DATABASE'] ?? 'swarmify',
             containerName: process.env['COSMOS_CONTAINER'] ?? 'agents',
         },
         signalr: {

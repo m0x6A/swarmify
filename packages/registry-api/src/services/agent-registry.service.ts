@@ -2,14 +2,14 @@ import type {
   AgentCard,
   RegistryEntry,
   AgentStatus,
-} from '@agenthub/core';
+} from '@swarmify/core';
 import {
   NotFoundError,
   ConflictError,
   ValidationError,
   ForbiddenError,
   agentCardSchema,
-} from '@agenthub/core';
+} from '@swarmify/core';
 import type { AgentRepositoryInterface } from '../repositories/agent.repository.interface.js';
 import { NotificationService, type NotificationServiceInterface } from './notification.service.js';
 import { v4 as uuid } from 'uuid';
@@ -67,7 +67,7 @@ export class AgentRegistryService {
 
     if (this.notificationService) {
       const event = NotificationService.createEvent(
-        'AgentHub.Agent.Registered',
+        'Swarmify.Agent.Registered',
         created.id,
         created.agentCard,
         created.registryMetadata.version,
@@ -126,7 +126,7 @@ export class AgentRegistryService {
 
     if (this.notificationService) {
       const event = NotificationService.createEvent(
-        'AgentHub.Agent.Updated',
+        'Swarmify.Agent.Updated',
         result.id,
         result.agentCard,
         result.registryMetadata.version,
@@ -151,7 +151,7 @@ export class AgentRegistryService {
 
     if (this.notificationService) {
       const event = NotificationService.createEvent(
-        'AgentHub.Agent.Unregistered',
+        'Swarmify.Agent.Unregistered',
         id,
         existing.agentCard,
         existing.registryMetadata.version,

@@ -1,4 +1,4 @@
-import { ValidationError } from '@agenthub/core';
+import { ValidationError } from '@swarmify/core';
 export function validateBody(schema) {
     return (req, _res, next) => {
         const result = schema.safeParse(req.body);

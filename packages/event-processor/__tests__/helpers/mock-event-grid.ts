@@ -1,4 +1,4 @@
-import type { RegistryEvent } from '@agenthub/core';
+import type { RegistryEvent } from '@swarmify/core';
 import type { EventPublisherInterface } from '../../src/services/event-publisher.service.js';
 
 /**

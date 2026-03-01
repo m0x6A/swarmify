@@ -3,7 +3,7 @@ import { HeartbeatService } from '../../../src/services/heartbeat.service.js';
 import { InMemoryAgentRepository } from '../../../src/repositories/agent.repository.js';
 import { NotificationService } from '../../../src/services/notification.service.js';
 import { buildRegistryEntry } from '../../helpers/test-fixtures.js';
-import type { RegistryEvent } from '@agenthub/core';
+import type { RegistryEvent } from '@swarmify/core';
 
 describe('HeartbeatService', () => {
   let service: HeartbeatService;
@@ -34,7 +34,7 @@ describe('HeartbeatService', () => {
 
       expect(count).toBe(1);
       expect(events).toHaveLength(1);
-      expect(events[0].eventType).toBe('AgentHub.Agent.Stale');
+      expect(events[0].eventType).toBe('Swarmify.Agent.Stale');
     });
 
     it('should not mark fresh agents as stale', async () => {
@@ -62,7 +62,7 @@ describe('HeartbeatService', () => {
 
       expect(count).toBe(1);
       expect(events).toHaveLength(1);
-      expect(events[0].eventType).toBe('AgentHub.Agent.Unregistered');
+      expect(events[0].eventType).toBe('Swarmify.Agent.Unregistered');
       expect(events[0].metadata?.reason).toBe('heartbeat_timeout');
     });
 

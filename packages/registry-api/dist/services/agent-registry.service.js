@@ -1,4 +1,4 @@
-import { NotFoundError, ConflictError, ValidationError, ForbiddenError, agentCardSchema, } from '@agenthub/core';
+import { NotFoundError, ConflictError, ValidationError, ForbiddenError, agentCardSchema, } from '@swarmify/core';
 import { NotificationService } from './notification.service.js';
 import { v4 as uuid } from 'uuid';
 export class AgentRegistryService {
@@ -44,7 +44,7 @@ export class AgentRegistryService {
         };
         const created = await this.repository.create(entry);
         if (this.notificationService) {
-            const event = NotificationService.createEvent('AgentHub.Agent.Registered', created.id, created.agentCard, created.registryMetadata.version);
+            const event = NotificationService.createEvent('Swarmify.Agent.Registered', created.id, created.agentCard, created.registryMetadata.version);
             await this.notificationService.broadcast(event);
         }
         return created;
@@ -87,7 +87,7 @@ export class AgentRegistryService {
         };
         const result = await this.repository.update(updated);
         if (this.notificationService) {
-            const event = NotificationService.createEvent('AgentHub.Agent.Updated', result.id, result.agentCard, result.registryMetadata.version);
+            const event = NotificationService.createEvent('Swarmify.Agent.Updated', result.id, result.agentCard, result.registryMetadata.version);
             await this.notificationService.broadcast(event);
         }
         return result;
@@ -102,7 +102,7 @@ export class AgentRegistryService {
         }
         await this.repository.delete(id);
         if (this.notificationService) {
-            const event = NotificationService.createEvent('AgentHub.Agent.Unregistered', id, existing.agentCard, existing.registryMetadata.version, { reason: 'explicit_unregister' });
+            const event = NotificationService.createEvent('Swarmify.Agent.Unregistered', id, existing.agentCard, existing.registryMetadata.version, { reason: 'explicit_unregister' });
             await this.notificationService.broadcast(event);
         }
     }

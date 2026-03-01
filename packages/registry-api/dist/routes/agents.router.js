@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { registerAgentRequestSchema, updateAgentRequestSchema } from '@agenthub/core';
+import { registerAgentRequestSchema, updateAgentRequestSchema } from '@swarmify/core';
 import { validateBody } from '../middleware/validation.middleware.js';
 function paramId(req) {
     const id = req.params['id'];

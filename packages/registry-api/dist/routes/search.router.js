@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { searchQuerySchema } from '@agenthub/core';
+import { searchQuerySchema } from '@swarmify/core';
 import { validateBody } from '../middleware/validation.middleware.js';
 export function createSearchRouter(searchService) {
     const router = Router();

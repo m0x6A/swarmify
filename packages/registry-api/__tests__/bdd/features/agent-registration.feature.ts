@@ -6,7 +6,7 @@ import { buildAgentCard } from '../../helpers/test-fixtures.js';
  * BDD Feature: Agent Registration
  *
  * As an agent provider,
- * I want to register my A2A agent with AgentHub,
+ * I want to register my A2A agent with Swarmify,
  * So that other agents and orchestrators can discover it.
  */
 describe('Feature: Agent Registration', () => {

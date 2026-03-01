@@ -1,5 +1,5 @@
-import { searchQuerySchema } from '@agenthub/core';
-import { ValidationError } from '@agenthub/core';
+import { searchQuerySchema } from '@swarmify/core';
+import { ValidationError } from '@swarmify/core';
 export class AgentSearchService {
     repository;
     constructor(repository) {

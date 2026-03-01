@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { agentCardSchema } from '@agenthub/core';
+import { agentCardSchema } from '@swarmify/core';
 import { exampleAgents } from '../../../src/seed/example-agents.js';
 
 describe('Example SDLC agent cards', () => {

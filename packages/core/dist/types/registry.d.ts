@@ -18,7 +18,7 @@ export interface RegistryEntry {
     _skillIds: string[];
     _capabilities: string[];
 }
-export type RegistryEventType = 'AgentHub.Agent.Registered' | 'AgentHub.Agent.Unregistered' | 'AgentHub.Agent.Updated' | 'AgentHub.Agent.Stale';
+export type RegistryEventType = 'Swarmify.Agent.Registered' | 'Swarmify.Agent.Unregistered' | 'Swarmify.Agent.Updated' | 'Swarmify.Agent.Stale';
 export interface RegistryEvent {
     id: string;
     eventType: RegistryEventType;

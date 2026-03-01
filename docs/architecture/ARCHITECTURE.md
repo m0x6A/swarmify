@@ -1,4 +1,4 @@
-# AgentHub — A2A Discovery Service Architecture
+# Swarmify — A2A Discovery Service Architecture
 
 > **Version**: 0.1.0 | **Status**: Draft | **Date**: 2026-02-28
 > **Stack**: TypeScript · Node.js · Vitest · Azure
@@ -27,17 +27,17 @@
 
 ## 1. Overview
 
-AgentHub is a **Curated Registry** and **Discovery Service** for AI agents that communicate using the [Agent2Agent (A2A) Protocol](https://a2a-protocol.org/latest/). It enables agents to:
+Swarmify is a **Curated Registry** and **Discovery Service** for AI agents that communicate using the [Agent2Agent (A2A) Protocol](https://a2a-protocol.org/latest/). It enables agents to:
 
 - **Register** their A2A Agent Cards (identity, capabilities, skills, endpoint)
 - **Discover** other agents by skill, tag, or capability
 - **Receive real-time broadcasts** when agents are registered, unregistered, or updated
 
-The A2A specification (Section 8.2) identifies curated registries as a discovery strategy but does **not prescribe a standard registry API**. AgentHub implements this missing piece.
+The A2A specification (Section 8.2) identifies curated registries as a discovery strategy but does **not prescribe a standard registry API**. Swarmify implements this missing piece.
 
 ### Key Principle
 
-> Agents discover each other through AgentHub, then communicate **directly** using A2A protocol operations (SendMessage, streaming, etc.). AgentHub is the phone book, not the phone line.
+> Agents discover each other through Swarmify, then communicate **directly** using A2A protocol operations (SendMessage, streaming, etc.). Swarmify is the phone book, not the phone line.
 
 ---
 
@@ -67,11 +67,11 @@ The A2A specification (Section 8.2) identifies curated registries as a discovery
 
 ## 3. A2A Protocol Alignment
 
-AgentHub operates on A2A data structures without implementing the A2A Server protocol itself.
+Swarmify operates on A2A data structures without implementing the A2A Server protocol itself.
 
 ### A2A Concepts Used
 
-| A2A Concept | How AgentHub Uses It |
+| A2A Concept | How Swarmify Uses It |
 |---|---|
 | **AgentCard** (§4.4.1) | Stored as the primary registry entity — identity, skills, capabilities, endpoint |
 | **AgentSkill** (§4.4.5) | Indexed for capability-based search and filtering |
@@ -84,7 +84,7 @@ AgentHub operates on A2A data structures without implementing the A2A Server pro
 
 | A2A Concept | Reason |
 |---|---|
-| Task, Message, Part, Artifact | AgentHub is not an A2A Server — no task execution |
+| Task, Message, Part, Artifact | Swarmify is not an A2A Server — no task execution |
 | Push Notification Config | Used for A2A task updates, not registry events |
 | Streaming (SSE) | A2A streaming is for task updates; we use SignalR for registry events |
 
@@ -302,10 +302,10 @@ interface RegistryEvent {
 }
 
 type RegistryEventType =
-  | 'AgentHub.Agent.Registered'
-  | 'AgentHub.Agent.Unregistered'
-  | 'AgentHub.Agent.Updated'
-  | 'AgentHub.Agent.Stale';
+  | 'Swarmify.Agent.Registered'
+  | 'Swarmify.Agent.Unregistered'
+  | 'Swarmify.Agent.Updated'
+  | 'Swarmify.Agent.Stale';
 ```
 
 ---
@@ -459,7 +459,7 @@ All events broadcast on the `registry-events` group:
 ```typescript
 // Agent Registered
 {
-  "eventType": "AgentHub.Agent.Registered",
+  "eventType": "Swarmify.Agent.Registered",
   "id": "evt-uuid",
   "timestamp": "2026-02-28T10:00:00Z",
   "registryVersion": 42,
@@ -473,7 +473,7 @@ All events broadcast on the `registry-events` group:
 
 // Agent Unregistered
 {
-  "eventType": "AgentHub.Agent.Unregistered",
+  "eventType": "Swarmify.Agent.Unregistered",
   "id": "evt-uuid",
   "timestamp": "2026-02-28T10:05:00Z",
   "registryVersion": 43,
@@ -489,7 +489,7 @@ All events broadcast on the `registry-events` group:
 
 // Agent Updated
 {
-  "eventType": "AgentHub.Agent.Updated",
+  "eventType": "Swarmify.Agent.Updated",
   "id": "evt-uuid",
   "timestamp": "2026-02-28T10:10:00Z",
   "registryVersion": 44,
@@ -506,10 +506,10 @@ All events broadcast on the `registry-events` group:
 Agents connect using a lightweight TypeScript client:
 
 ```typescript
-import { AgentHubClient } from '@agenthub/client';
+import { SwarmifyClient } from '@swarmify/client';
 
-const hub = new AgentHubClient({
-  registryUrl: 'https://agenthub.contoso.com/api/v1',
+const hub = new SwarmifyClient({
+  registryUrl: 'https://swarmify.contoso.com/api/v1',
   credential: new ClientSecretCredential(tenantId, clientId, clientSecret),
 });
 
@@ -604,9 +604,9 @@ Agent                  Entra ID               APIM              Registry API
 
 | Role | Permissions |
 |------|-------------|
-| `AgentHub.Reader` | `GET /agents`, `GET /agents/:id`, `POST /agents/search`, `POST /negotiate` |
-| `AgentHub.Contributor` | All Reader + `POST /agents`, `PUT /agents/:id` (own only), `DELETE /agents/:id` (own only), `PUT /agents/:id/heartbeat` (own only) |
-| `AgentHub.Admin` | All Contributor + manage any agent, view audit logs |
+| `Swarmify.Reader` | `GET /agents`, `GET /agents/:id`, `POST /agents/search`, `POST /negotiate` |
+| `Swarmify.Contributor` | All Reader + `POST /agents`, `PUT /agents/:id` (own only), `DELETE /agents/:id` (own only), `PUT /agents/:id/heartbeat` (own only) |
+| `Swarmify.Admin` | All Contributor + manage any agent, view audit logs |
 
 ### 10.3 Infrastructure Security
 
@@ -624,7 +624,7 @@ Agent                  Entra ID               APIM              Registry API
 ## 11. Project Structure
 
 ```
-AgentHub/
+Swarmify/
 ├── docs/
 │   └── architecture/
 │       └── ARCHITECTURE.md              # This document
@@ -723,9 +723,9 @@ AgentHub/
 │   │   ├── tsconfig.json
 │   │   └── vitest.config.ts
 │   │
-│   └── client/                          # AgentHub Client SDK
+│   └── client/                          # Swarmify Client SDK
 │       ├── src/
-│       │   ├── agenthub-client.ts       # Main client class
+│       │   ├── swarmify-client.ts       # Main client class
 │       │   ├── registry-client.ts       # REST API client
 │       │   ├── realtime-client.ts       # SignalR/WebSocket client
 │       │   └── types.ts
@@ -1024,9 +1024,9 @@ describe('Feature: Agent Lifecycle Notifications', () => {
       await waitForEvents(receivedEventsB, 1);
       await waitForEvents(receivedEventsC, 1);
 
-      expect(receivedEventsB[0].eventType).toBe('AgentHub.Agent.Registered');
+      expect(receivedEventsB[0].eventType).toBe('Swarmify.Agent.Registered');
       expect(receivedEventsB[0].agentCard.name).toBe('Agent A');
-      expect(receivedEventsC[0].eventType).toBe('AgentHub.Agent.Registered');
+      expect(receivedEventsC[0].eventType).toBe('Swarmify.Agent.Registered');
       expect(receivedEventsC[0].agentCard.name).toBe('Agent A');
     });
   });
@@ -1051,7 +1051,7 @@ describe('Feature: Agent Lifecycle Notifications', () => {
 
       // Then
       await waitForEvents(events, 1);
-      expect(events[0].eventType).toBe('AgentHub.Agent.Unregistered');
+      expect(events[0].eventType).toBe('Swarmify.Agent.Unregistered');
       expect(events[0].agentCard.name).toBe('Agent A');
     });
   });
@@ -1121,7 +1121,7 @@ export default defineConfig({
 
 ```typescript
 // __tests__/helpers/test-fixtures.ts
-import { type AgentCard, type AgentSkill } from '@agenthub/core';
+import { type AgentCard, type AgentSkill } from '@swarmify/core';
 
 export function buildAgentCard(overrides: Partial<AgentCard> = {}): AgentCard {
   return {
@@ -1371,7 +1371,7 @@ infra/
 - Group support: agents can subscribe to filtered event streams
 - Lower latency than polling; simpler than requiring every agent to expose a webhook
 
-**Trade-off**: Agents must maintain a WebSocket connection; adds a client dependency. Mitigated by providing the `@agenthub/client` SDK.
+**Trade-off**: Agents must maintain a WebSocket connection; adds a client dependency. Mitigated by providing the `@swarmify/client` SDK.
 
 ---
 
@@ -1403,7 +1403,7 @@ infra/
 **Decision**: pnpm workspaces with Turborepo for build orchestration.
 
 **Rationale**:
-- Shared types in `@agenthub/core` consumed by all packages
+- Shared types in `@swarmify/core` consumed by all packages
 - Single `vitest.workspace.ts` runs all tests across packages
 - pnpm is faster and more disk-efficient than npm/yarn
 - Turborepo caches builds for fast CI

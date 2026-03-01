@@ -1,5 +1,5 @@
 {
-  "name": "@agenthub/registry-api",
+  "name": "@swarmify/registry-api",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -14,7 +14,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@agenthub/core": "workspace:*",
+    "@swarmify/core": "workspace:*",
     "express": "^4.21.0",
     "cors": "^2.8.5",
     "uuid": "^11.1.0",

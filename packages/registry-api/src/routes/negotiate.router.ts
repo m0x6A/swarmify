@@ -10,7 +10,7 @@ export function createNegotiateRouter(): Router {
   router.post('/negotiate', (_req: Request, res: Response) => {
     // In production, this calls Azure SignalR/Web PubSub to get a connection token
     res.json({
-      url: 'wss://agenthub-signalr.service.signalr.net/client',
+      url: 'wss://swarmify-signalr.service.signalr.net/client',
       accessToken: 'placeholder-signalr-token',
     });
   });

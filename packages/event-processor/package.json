@@ -1,5 +1,5 @@
 {
-  "name": "@agenthub/event-processor",
+  "name": "@swarmify/event-processor",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,7 +9,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@agenthub/core": "workspace:*"
+    "@swarmify/core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

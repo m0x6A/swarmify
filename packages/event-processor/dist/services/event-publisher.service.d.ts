@@ -1,4 +1,4 @@
-import type { RegistryEntry, RegistryEvent } from '@agenthub/core';
+import type { RegistryEntry, RegistryEvent } from '@swarmify/core';
 /**
  * Interface for publishing events to an event delivery system.
  * In production, this publishes to Azure Event Grid.

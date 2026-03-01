@@ -14,9 +14,9 @@ param resourceToken string = uniqueString(resourceGroup().id)
 module cosmos 'modules/cosmos-db.bicep' = {
   name: 'cosmos-db'
   params: {
-    name: 'agenthub-cosmos-${resourceToken}'
+    name: 'swarmify-cosmos-${resourceToken}'
     location: location
-    databaseName: 'agenthub'
+    databaseName: 'swarmify'
     containerName: 'agents'
   }
 }
@@ -24,7 +24,7 @@ module cosmos 'modules/cosmos-db.bicep' = {
 module signalr 'modules/signalr.bicep' = {
   name: 'signalr'
   params: {
-    name: 'agenthub-signalr-${resourceToken}'
+    name: 'swarmify-signalr-${resourceToken}'
     location: location
   }
 }
@@ -32,7 +32,7 @@ module signalr 'modules/signalr.bicep' = {
 module eventGrid 'modules/event-grid.bicep' = {
   name: 'event-grid'
   params: {
-    name: 'agenthub-events-${resourceToken}'
+    name: 'swarmify-events-${resourceToken}'
     location: location
   }
 }
@@ -40,7 +40,7 @@ module eventGrid 'modules/event-grid.bicep' = {
 module containerApp 'modules/container-apps.bicep' = {
   name: 'container-apps'
   params: {
-    name: 'agenthub-api-${resourceToken}'
+    name: 'swarmify-api-${resourceToken}'
     location: location
     cosmosConnectionString: cosmos.outputs.connectionString
     signalrConnectionString: signalr.outputs.connectionString
@@ -50,7 +50,7 @@ module containerApp 'modules/container-apps.bicep' = {
 module functions 'modules/functions.bicep' = {
   name: 'functions'
   params: {
-    name: 'agenthub-func-${resourceToken}'
+    name: 'swarmify-func-${resourceToken}'
     location: location
     cosmosConnectionString: cosmos.outputs.connectionString
     eventGridEndpoint: eventGrid.outputs.endpoint
@@ -60,7 +60,7 @@ module functions 'modules/functions.bicep' = {
 module monitoring 'modules/monitoring.bicep' = {
   name: 'monitoring'
   params: {
-    name: 'agenthub-monitor-${resourceToken}'
+    name: 'swarmify-monitor-${resourceToken}'
     location: location
   }
 }

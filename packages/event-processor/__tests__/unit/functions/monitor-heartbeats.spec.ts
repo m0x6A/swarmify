@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { monitorHeartbeats, type AgentStore } from '../../../src/functions/monitor-heartbeats.js';
 import { MockEventGridPublisher } from '../../helpers/mock-event-grid.js';
-import type { RegistryEntry } from '@agenthub/core';
+import type { RegistryEntry } from '@swarmify/core';
 
 function buildRegistryEntry(overrides: Partial<RegistryEntry> = {}): RegistryEntry {
   return {
@@ -53,7 +53,7 @@ describe('monitorHeartbeats', () => {
 
     expect(result.processed).toBe(1);
     expect(publisher.events).toHaveLength(1);
-    expect(publisher.events[0].eventType).toBe('AgentHub.Agent.Updated');
+    expect(publisher.events[0].eventType).toBe('Swarmify.Agent.Updated');
   });
 
   it('should return 0 processed when no stale agents', async () => {

@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import { RegistryError } from '@agenthub/core';
+import { RegistryError } from '@swarmify/core';
 
 export function errorHandler(
   err: Error,

@@ -1,4 +1,4 @@
-import type { RegistryEvent, RegistryEventType, AgentCard } from '@agenthub/core';
+import type { RegistryEvent, RegistryEventType, AgentCard } from '@swarmify/core';
 export interface NotificationServiceInterface {
     broadcast(event: RegistryEvent): Promise<void>;
 }

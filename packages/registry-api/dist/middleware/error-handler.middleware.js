@@ -1,4 +1,4 @@
-import { RegistryError } from '@agenthub/core';
+import { RegistryError } from '@swarmify/core';
 export function errorHandler(err, _req, res, _next) {
     if (err instanceof RegistryError) {
         res.status(err.statusCode).json({

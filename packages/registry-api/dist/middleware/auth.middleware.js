@@ -1,4 +1,4 @@
-import { UnauthorizedError } from '@agenthub/core';
+import { UnauthorizedError } from '@swarmify/core';
 /**
  * JWT authentication middleware.
  * In production, this would verify real Entra ID JWTs.
@@ -10,7 +10,7 @@ export function createAuthMiddleware(config) {
             // Auth disabled — assign a default test user
             req.user = {
                 sub: 'test-user',
-                roles: ['AgentHub.Admin'],
+                roles: ['Swarmify.Admin'],
             };
             return next();
         }
@@ -26,7 +26,7 @@ export function createAuthMiddleware(config) {
         // For now, accept any non-empty token and use the token as user ID.
         req.user = {
             sub: token,
-            roles: ['AgentHub.Contributor'],
+            roles: ['Swarmify.Contributor'],
         };
         next();
     };

@@ -47,7 +47,7 @@ describe('processAgentChange', () => {
     await processAgentChange([doc], publisher);
 
     expect(publisher.events).toHaveLength(1);
-    expect(publisher.events[0].eventType).toBe('AgentHub.Agent.Registered');
+    expect(publisher.events[0].eventType).toBe('Swarmify.Agent.Registered');
     expect(publisher.events[0].agentId).toBe('agent-1');
   });
 
@@ -67,7 +67,7 @@ describe('processAgentChange', () => {
     await processAgentChange([doc], publisher);
 
     expect(publisher.events).toHaveLength(1);
-    expect(publisher.events[0].eventType).toBe('AgentHub.Agent.Updated');
+    expect(publisher.events[0].eventType).toBe('Swarmify.Agent.Updated');
   });
 
   it('should publish AgentUnregistered event for deleted documents', async () => {
@@ -78,7 +78,7 @@ describe('processAgentChange', () => {
     await processAgentChange([doc], publisher);
 
     expect(publisher.events).toHaveLength(1);
-    expect(publisher.events[0].eventType).toBe('AgentHub.Agent.Unregistered');
+    expect(publisher.events[0].eventType).toBe('Swarmify.Agent.Unregistered');
   });
 
   it('should infer create for version 1 documents without metadata', async () => {
@@ -87,7 +87,7 @@ describe('processAgentChange', () => {
     await processAgentChange([doc], publisher);
 
     expect(publisher.events).toHaveLength(1);
-    expect(publisher.events[0].eventType).toBe('AgentHub.Agent.Registered');
+    expect(publisher.events[0].eventType).toBe('Swarmify.Agent.Registered');
   });
 
   it('should infer update for version > 1 documents without metadata', async () => {
@@ -105,7 +105,7 @@ describe('processAgentChange', () => {
     await processAgentChange([doc], publisher);
 
     expect(publisher.events).toHaveLength(1);
-    expect(publisher.events[0].eventType).toBe('AgentHub.Agent.Updated');
+    expect(publisher.events[0].eventType).toBe('Swarmify.Agent.Updated');
   });
 
   it('should infer delete for unregistered status without metadata', async () => {
@@ -123,7 +123,7 @@ describe('processAgentChange', () => {
     await processAgentChange([doc], publisher);
 
     expect(publisher.events).toHaveLength(1);
-    expect(publisher.events[0].eventType).toBe('AgentHub.Agent.Unregistered');
+    expect(publisher.events[0].eventType).toBe('Swarmify.Agent.Unregistered');
   });
 
   it('should process multiple documents in a batch', async () => {
@@ -136,8 +136,8 @@ describe('processAgentChange', () => {
     await processAgentChange(docs, publisher);
 
     expect(publisher.events).toHaveLength(3);
-    expect(publisher.events[0].eventType).toBe('AgentHub.Agent.Registered');
-    expect(publisher.events[1].eventType).toBe('AgentHub.Agent.Updated');
-    expect(publisher.events[2].eventType).toBe('AgentHub.Agent.Unregistered');
+    expect(publisher.events[0].eventType).toBe('Swarmify.Agent.Registered');
+    expect(publisher.events[1].eventType).toBe('Swarmify.Agent.Updated');
+    expect(publisher.events[2].eventType).toBe('Swarmify.Agent.Unregistered');
   });
 });

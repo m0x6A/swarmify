@@ -3,7 +3,7 @@ import { AgentRegistryService } from '../../../src/services/agent-registry.servi
 import { InMemoryAgentRepository } from '../../../src/repositories/agent.repository.js';
 import { NotificationService } from '../../../src/services/notification.service.js';
 import { buildAgentCard } from '../../helpers/test-fixtures.js';
-import type { RegistryEvent } from '@agenthub/core';
+import type { RegistryEvent } from '@swarmify/core';
 
 describe('AgentRegistryService', () => {
   let service: AgentRegistryService;
@@ -81,7 +81,7 @@ describe('AgentRegistryService', () => {
       await service.registerAgent(card, 'caller-id');
 
       expect(events).toHaveLength(1);
-      expect(events[0].eventType).toBe('AgentHub.Agent.Registered');
+      expect(events[0].eventType).toBe('Swarmify.Agent.Registered');
       expect(events[0].agentCard.name).toBe('Broadcast Agent');
     });
 
@@ -135,7 +135,7 @@ describe('AgentRegistryService', () => {
       await service.updateAgent(created.id, buildAgentCard({ name: 'New Name' }), 'caller-id');
 
       expect(events).toHaveLength(1);
-      expect(events[0].eventType).toBe('AgentHub.Agent.Updated');
+      expect(events[0].eventType).toBe('Swarmify.Agent.Updated');
     });
 
     it('should throw NotFoundError for non-existent agent', async () => {
@@ -171,7 +171,7 @@ describe('AgentRegistryService', () => {
       await service.deleteAgent(created.id, 'caller-id');
 
       expect(events).toHaveLength(1);
-      expect(events[0].eventType).toBe('AgentHub.Agent.Unregistered');
+      expect(events[0].eventType).toBe('Swarmify.Agent.Unregistered');
       expect(events[0].agentCard.name).toBe('Departing Agent');
       expect(events[0].metadata?.reason).toBe('explicit_unregister');
     });

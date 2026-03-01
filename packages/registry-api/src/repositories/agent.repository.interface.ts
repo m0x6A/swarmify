@@ -1,4 +1,4 @@
-import type { RegistryEntry, SearchQuery, SearchResult } from '@agenthub/core';
+import type { RegistryEntry, SearchQuery, SearchResult } from '@swarmify/core';
 
 export interface AgentRepositoryInterface {
   create(entry: RegistryEntry): Promise<RegistryEntry>;

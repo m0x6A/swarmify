@@ -15,7 +15,7 @@ FROM deps AS build
 COPY tsconfig.base.json ./
 COPY packages/core/ packages/core/
 COPY packages/registry-api/ packages/registry-api/
-RUN pnpm --filter @agenthub/core build && pnpm --filter @agenthub/registry-api build
+RUN pnpm --filter @swarmify/core build && pnpm --filter @swarmify/registry-api build
 
 # Production
 FROM node:22-alpine AS production

@@ -1,12 +1,12 @@
 import { RegistryClient } from './registry-client.js';
 import { RealtimeClient } from './realtime-client.js';
 /**
- * Main AgentHub client combining REST operations and real-time events.
+ * Main Swarmify client combining REST operations and real-time events.
  *
  * @example
  * ```typescript
- * const hub = new AgentHubClient({
- *   registryUrl: 'https://agenthub.contoso.com/api/v1',
+ * const hub = new SwarmifyClient({
+ *   registryUrl: 'https://swarmify.contoso.com/api/v1',
  *   credential: 'my-jwt-token',
  * });
  *
@@ -16,7 +16,7 @@ import { RealtimeClient } from './realtime-client.js';
  * const result = await hub.search({ skills: { tags: ['finance'] } });
  * ```
  */
-export class AgentHubClient {
+export class SwarmifyClient {
     registry;
     realtime;
     constructor(options) {
@@ -59,4 +59,4 @@ export class AgentHubClient {
         return this.realtime.isConnected();
     }
 }
-//# sourceMappingURL=agenthub-client.js.map
+//# sourceMappingURL=swarmify-client.js.map

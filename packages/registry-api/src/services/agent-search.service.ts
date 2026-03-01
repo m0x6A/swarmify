@@ -1,6 +1,6 @@
-import type { SearchQuery, SearchResult } from '@agenthub/core';
-import { searchQuerySchema } from '@agenthub/core';
-import { ValidationError } from '@agenthub/core';
+import type { SearchQuery, SearchResult } from '@swarmify/core';
+import { searchQuerySchema } from '@swarmify/core';
+import { ValidationError } from '@swarmify/core';
 import type { AgentRepositoryInterface } from '../repositories/agent.repository.interface.js';
 
 export class AgentSearchService {

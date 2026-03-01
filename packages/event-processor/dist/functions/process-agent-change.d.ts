@@ -1,4 +1,4 @@
-import type { RegistryEntry } from '@agenthub/core';
+import type { RegistryEntry } from '@swarmify/core';
 import { type EventPublisherInterface } from '../services/event-publisher.service.js';
 /**
  * Processes Cosmos DB Change Feed documents.

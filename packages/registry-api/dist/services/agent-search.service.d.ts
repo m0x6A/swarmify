@@ -1,4 +1,4 @@
-import type { SearchQuery, SearchResult } from '@agenthub/core';
+import type { SearchQuery, SearchResult } from '@swarmify/core';
 import type { AgentRepositoryInterface } from '../repositories/agent.repository.interface.js';
 export declare class AgentSearchService {
     private readonly repository;

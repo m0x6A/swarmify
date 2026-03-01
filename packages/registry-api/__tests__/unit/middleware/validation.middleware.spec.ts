@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import express from 'express';
 import supertest from 'supertest';
 import { validateBody } from '../../../src/middleware/validation.middleware.js';
-import { registerAgentRequestSchema } from '@agenthub/core';
+import { registerAgentRequestSchema } from '@swarmify/core';
 
 describe('Validation Middleware', () => {
   function createTestApp() {

@@ -1,15 +1,15 @@
-import type { AgentCard, RegistryEntry, SearchQuery, SearchResult, AgentSkill } from '@agenthub/core';
+import type { AgentCard, RegistryEntry, SearchQuery, SearchResult, AgentSkill } from '@swarmify/core';
 import { RegistryClient } from './registry-client.js';
 import { RealtimeClient } from './realtime-client.js';
-import type { AgentHubClientOptions, AgentHubEventName, AgentHubEventListener, RegisterAgentRequest, HeartbeatResponse } from './types.js';
-export type { AgentHubClientOptions, AgentHubEventName, AgentHubEventListener };
+import type { SwarmifyClientOptions, SwarmifyEventName, SwarmifyEventListener, RegisterAgentRequest, HeartbeatResponse } from './types.js';
+export type { SwarmifyClientOptions, SwarmifyEventName, SwarmifyEventListener };
 /**
- * Main AgentHub client combining REST operations and real-time events.
+ * Main Swarmify client combining REST operations and real-time events.
  *
  * @example
  * ```typescript
- * const hub = new AgentHubClient({
- *   registryUrl: 'https://agenthub.contoso.com/api/v1',
+ * const hub = new SwarmifyClient({
+ *   registryUrl: 'https://swarmify.contoso.com/api/v1',
  *   credential: 'my-jwt-token',
  * });
  *
@@ -19,10 +19,10 @@ export type { AgentHubClientOptions, AgentHubEventName, AgentHubEventListener };
  * const result = await hub.search({ skills: { tags: ['finance'] } });
  * ```
  */
-export declare class AgentHubClient {
+export declare class SwarmifyClient {
     readonly registry: RegistryClient;
     readonly realtime: RealtimeClient;
-    constructor(options: AgentHubClientOptions);
+    constructor(options: SwarmifyClientOptions);
     registerAgent(request: RegisterAgentRequest): Promise<RegistryEntry>;
     getAgent(id: string): Promise<RegistryEntry>;
     updateAgent(id: string, agentCard: AgentCard): Promise<RegistryEntry>;
@@ -34,7 +34,7 @@ export declare class AgentHubClient {
     }>;
     connect(): Promise<void>;
     disconnect(): void;
-    on(eventName: AgentHubEventName, listener: AgentHubEventListener): () => void;
+    on(eventName: SwarmifyEventName, listener: SwarmifyEventListener): () => void;
     isConnected(): boolean;
 }
-//# sourceMappingURL=agenthub-client.d.ts.map
+//# sourceMappingURL=swarmify-client.d.ts.map

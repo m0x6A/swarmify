@@ -1,4 +1,4 @@
-import type { AgentCard, AgentSkill, RegistryEntry } from '@agenthub/core';
+import type { AgentCard, AgentSkill, RegistryEntry } from '@swarmify/core';
 
 export function buildAgentCard(overrides: Partial<AgentCard> = {}): AgentCard {
   return {

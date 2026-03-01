@@ -5,11 +5,11 @@ import type {
   SearchResult,
   RegistryEvent,
   AgentSkill,
-} from '@agenthub/core';
+} from '@swarmify/core';
 
 /** Client configuration options */
-export interface AgentHubClientOptions {
-  /** Base URL of the AgentHub Registry API (e.g., https://agenthub.contoso.com/api/v1) */
+export interface SwarmifyClientOptions {
+  /** Base URL of the Swarmify Registry API (e.g., https://swarmify.contoso.com/api/v1) */
   registryUrl: string;
   /** Bearer token or token factory for authentication */
   credential?: string | (() => Promise<string>);
@@ -18,7 +18,7 @@ export interface AgentHubClientOptions {
 }
 
 /** Event names emitted by the client */
-export type AgentHubEventName =
+export type SwarmifyEventName =
   | 'agent:registered'
   | 'agent:updated'
   | 'agent:unregistered'
@@ -28,7 +28,7 @@ export type AgentHubEventName =
   | 'error';
 
 /** Event listener callback */
-export type AgentHubEventListener = (event: RegistryEvent) => void;
+export type SwarmifyEventListener = (event: RegistryEvent) => void;
 export type ConnectionEventListener = () => void;
 export type ErrorEventListener = (error: Error) => void;
 

@@ -5,26 +5,26 @@ import type {
   SearchResult,
   RegistryEvent,
   AgentSkill,
-} from '@agenthub/core';
+} from '@swarmify/core';
 import { RegistryClient } from './registry-client.js';
 import { RealtimeClient } from './realtime-client.js';
 import type {
-  AgentHubClientOptions,
-  AgentHubEventName,
-  AgentHubEventListener,
+  SwarmifyClientOptions,
+  SwarmifyEventName,
+  SwarmifyEventListener,
   RegisterAgentRequest,
   HeartbeatResponse,
 } from './types.js';
 
-export type { AgentHubClientOptions, AgentHubEventName, AgentHubEventListener };
+export type { SwarmifyClientOptions, SwarmifyEventName, SwarmifyEventListener };
 
 /**
- * Main AgentHub client combining REST operations and real-time events.
+ * Main Swarmify client combining REST operations and real-time events.
  *
  * @example
  * ```typescript
- * const hub = new AgentHubClient({
- *   registryUrl: 'https://agenthub.contoso.com/api/v1',
+ * const hub = new SwarmifyClient({
+ *   registryUrl: 'https://swarmify.contoso.com/api/v1',
  *   credential: 'my-jwt-token',
  * });
  *
@@ -34,11 +34,11 @@ export type { AgentHubClientOptions, AgentHubEventName, AgentHubEventListener };
  * const result = await hub.search({ skills: { tags: ['finance'] } });
  * ```
  */
-export class AgentHubClient {
+export class SwarmifyClient {
   readonly registry: RegistryClient;
   readonly realtime: RealtimeClient;
 
-  constructor(options: AgentHubClientOptions) {
+  constructor(options: SwarmifyClientOptions) {
     this.registry = new RegistryClient(options);
     this.realtime = new RealtimeClient(options);
   }
@@ -83,7 +83,7 @@ export class AgentHubClient {
     this.realtime.disconnect();
   }
 
-  on(eventName: AgentHubEventName, listener: AgentHubEventListener): () => void {
+  on(eventName: SwarmifyEventName, listener: SwarmifyEventListener): () => void {
     return this.realtime.on(eventName, listener);
   }
 

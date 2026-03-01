@@ -23,7 +23,7 @@ export class HeartbeatService {
                 },
             };
             await this.repository.update(updated);
-            const event = NotificationService.createEvent('AgentHub.Agent.Stale', agent.id, agent.agentCard, agent.registryMetadata.version);
+            const event = NotificationService.createEvent('Swarmify.Agent.Stale', agent.id, agent.agentCard, agent.registryMetadata.version);
             await this.notificationService.broadcast(event);
             count++;
         }
@@ -42,7 +42,7 @@ export class HeartbeatService {
                 },
             };
             await this.repository.update(updated);
-            const event = NotificationService.createEvent('AgentHub.Agent.Unregistered', agent.id, agent.agentCard, agent.registryMetadata.version, { reason: 'heartbeat_timeout' });
+            const event = NotificationService.createEvent('Swarmify.Agent.Unregistered', agent.id, agent.agentCard, agent.registryMetadata.version, { reason: 'heartbeat_timeout' });
             await this.notificationService.broadcast(event);
             count++;
         }

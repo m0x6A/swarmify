@@ -31,9 +31,9 @@ export class InMemoryEventPublisher {
  */
 export function createEventFromChange(entry, changeType) {
     const typeMap = {
-        created: 'AgentHub.Agent.Registered',
-        updated: 'AgentHub.Agent.Updated',
-        deleted: 'AgentHub.Agent.Unregistered',
+        created: 'Swarmify.Agent.Registered',
+        updated: 'Swarmify.Agent.Updated',
+        deleted: 'Swarmify.Agent.Unregistered',
     };
     return {
         id: crypto.randomUUID(),
